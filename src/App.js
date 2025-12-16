@@ -1,23 +1,16 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import TodosList from "./TodosList";
 
 function App() {
+  const [showTodos, setShowTodos] = useState(true);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      {showTodos ? (
+        <TodosList onUnmount={() => setShowTodos(false)} />
+      ) : (
+        <h3>Todos have been unmounted.</h3>
+      )}
     </div>
   );
 }
